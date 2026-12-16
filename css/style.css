@@ -454,6 +454,36 @@ h2 {
   gap: 10px;
 }
 
+.employer-form label.choice {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: .9rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.employer-form label.choice input {
+  accent-color: var(--red);
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+}
+
+.employer-form label.choice:has(input:checked) {
+  border-color: var(--red);
+  background: var(--pink);
+}
+
+.employer-form label.choice:has(input:focus-visible) {
+  outline: 2px solid rgba(233, 21, 69, .25);
+}
+
 .employer-form small {
   color: #999;
   font-weight: 400;
