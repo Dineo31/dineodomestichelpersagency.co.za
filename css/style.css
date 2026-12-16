@@ -427,6 +427,33 @@ h2 {
   border-color: var(--red);
 }
 
+.employer-form fieldset.choice-group {
+  grid-column: 1 / -1;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.employer-form fieldset.choice-group legend {
+  float: left;
+  width: 100%;
+  font-weight: 700;
+  font-size: .92rem;
+  margin-bottom: 8px;
+}
+
+.employer-form fieldset.choice-group legend + small {
+  clear: both;
+}
+
+.choice-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
 .employer-form small {
   color: #999;
   font-weight: 400;
