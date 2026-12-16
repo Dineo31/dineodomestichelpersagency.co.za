@@ -23,13 +23,21 @@ if (employerForm) {
     // Email subject
     const subject = 'New Employer Registration - DDHA';
 
-    // Collect every answer from the form
+        // Collect every answer from the form, in the order the questions appear.
+    // Ticked boxes that share a name (for example Languages) are joined into one line.
     const formData = new FormData(employerForm);
-    const answers = [];
+    const names = [];
 
-    for (const [name, value] of formData.entries()) {
-      answers.push(name + ': ' + (value || 'Not provided'));
+    for (const field of employerForm.elements) {
+      if (field.name && !names.includes(field.name)) {
+        names.push(field.name);
+      }
     }
+
+    const answers = names.map(function (name) {
+      const values = formData.getAll(name).filter(Boolean);
+      return name + ': ' + (values.length ? values.join(', ') : 'Not provided');
+    });
 
     // Create the email body
     const body =
